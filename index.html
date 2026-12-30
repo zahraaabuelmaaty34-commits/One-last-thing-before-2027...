@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One last thing before 2027...</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  color: #fff4e8;
+  background: linear-gradient(145deg, #101a38, #26345d, #62547e);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-star {
+  position: absolute;
+  color: #e5d9ff;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(90%, 650px);
+  margin: auto;
+  padding: 35px 0 60px;
+}
+
+.page {
+  display: none;
+  min-height: 75vh;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  animation: appear .5s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(28px, 7vw, 42px);
+  color: #e6d8ff;
+}
+
+h2 {
+  color: #c9d9ff;
+}
+
+p {
+  line-height: 2;
+  font-size: 17px;
+}
+
+button {
+  border: 1px solid #d9c9ff;
+  background: #a99bc9;
+  color: #17203e;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .25s;
+  font-family: inherit;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #e5d9ff;
+}
+
+.card {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 22px;
+  padding: 25px;
+  width: 100%;
+  backdrop-filter: blur(8px);
+}
+
+#typedMessage {
+  white-space: pre-line;
+  text-align: right;
+  line-height: 2.1;
+  margin: 0;
+}
+
+.countdown {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  background: rgba(255,255,255,.12);
+  padding: 13px;
+  border-radius: 15px;
+  min-width: 75px;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 25px;
+  color: #e5d9ff;
+}
+
+.hidden-stars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  width: 100%;
+  max-width: 330px;
+  padding: 20px;
+}
+
+.hidden-star {
+  font-size: 38px;
+  cursor: pointer;
+  transition: .3s;
+  color: #d9c9ff;
+}
+
+.hidden-star:hover {
+  transform: scale(1.25) rotate(15deg);
+}
+
+.hidden-star.opened {
+  opacity: .35;
+  cursor: default;
+}
+
+#finalSurprise {
+  display: none;
+  animation: appear .8s ease;
+}
+
+.signature {
+  direction: ltr;
+  font-size: 15px;
+  color: #e6d8ff;
+  margin-top: 10px;
+}
+
+.reveal-content {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(255,255,255,.08);
+  border-radius: 15px;
+  line-height: 2;
+  animation: appear .5s ease;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.small-note {
+  font-size: 13px;
+  opacity: .75;
+}
+
+footer {
+  margin-top: 35px;
+  opacity: .65;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars-bg" id="starsBg"></div>
+
+<main>
+
+<section class="page active" id="page1">
+
+  <div style="font-size:55px">✨🌙</div>
+
+  <h1>One last thing before 2027...</h1>
+
+  <p>في حاجة صغيرة حبيت أسيبهالك قبل ما السنة تخلص.</p>
+
+  <div class="card">
+    <h2>⏳ العد التنازلي لـ 2027</h2>
+
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="days">0</strong>
+        يوم
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">0</strong>
+        ساعة
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">0</strong>
+        دقيقة
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">0</strong>
+        ثانية
+      </div>
+    </div>
+  </div>
+
+  <button onclick="showPage(2)">افتح المفاجأة 💜</button>
+
+</section>
+
+
+<section class="page" id="page2">
+
+  <h1>كام كلمة ليك يا علي 💌</h1>
+
+  <div class="card">
+    <p id="typedMessage">
+        بص انا مش مجمعه اي كلاام خاالص 
+    انا شوفت الفكره الفجر وبطبقها الضهر ومش عارفه هل هتعجبك ولا لاا 
+    طبعا سنه جديدهه وانا فحياتك فيبختك بالفريند بتاعتك عمتاا😂😍
+    بص بق يسيدي انا اصلاا عمر مجه فبالي ان احنا هيجي علينا يوم ونبق صحاب بالشكل داا 
+    او ان يبقي ف مبينا كلاام  او اي حاجه من ديي يعنيي 
+    بس حقيقي انت حد جميل جداا وتستاهل كل خير والله ومش بطبل علشان انت الفريند تؤتؤ خاالص والله 
+    بس هيا ديي الحقيقه 
+    وانا ممتنه لوجودك الخفبف الي فحياتي داا 
+    ومشاركتك لياا وحاجات كتير بتفرحني بجد 
+    
+    وطبعا شكرا عل كل حاجه بجد 
+    شكرا عل كل مره بتسمعني 
+    شكرا عل انك مزهقتش من وجوديي 
+    شكرا عل كل حااجة والله 
+
+    ومبسوطه انك جزء من السنه ديي 
+    حاسه اني بنسا الكلاام اععععع 
+    بس وجودك وضحكنا وهزارنا والكلام العشوائي ليهم مكانه كبيرهه عنديي 
+
+    بتمنالك ان السنه الجديدهه تكون مليانه بحاجات حلوه كتير 
+    وشوفك محقق كل الي بتتمنااه 
+    واهم حاجه اني اشوفك مبسوط ومرتاح البال ديما 
+    وربنا يبعد عنك اي حااجه بتضايقك 
+    وتكون سنه خفيفه لطيفه كداا❤️
+    </p>
+  </div>
+
+  <div class="navigation">
+    <button onclick="showPage(1)">رجوع</button>
+    <button onclick="showPage(3)">لسه فيه حاجة تانية ⭐</button>
+  </div>
+
+</section>
+
+<section class="page" id="page3">
+
+  <h1>خبّيتلك كام نجمة ⭐</h1>
+
+  <p>اضغط على كل نجمة وشوف مستخبي جواها إيه!</p>
+
+  <div class="hidden-stars">
+
+    <span class="hidden-star" onclick="reveal(this,0)">✦</span>
+    <span class="hidden-star" onclick="reveal(this,1)">✧</span>
+    <span class="hidden-star" onclick="reveal(this,2)">✦</span>
+    <span class="hidden-star" onclick="reveal(this,3)">✧</span>
+    <span class="hidden-star" onclick="reveal(this,4)">✦</span>
+    <span class="hidden-star" onclick="reveal(this,5)">✧</span>
+
+  </div>
+
+  <div class="card" id="starMessage">
+    اختار نجمة عشان تكتشف رسالتها 💜
+  </div>
+
+  <div class="card" id="finalSurprise">
+
+    <h2>ودي كانت آخر مفاجأة! ✨</h2>
+
+    <p>
+      أتمنى السنة الجديدة تجيبلك حاجات كتير حلوة،
+      وتفضل دايمًا مبسوط يا علي❤️
+    </p>
+
+    <button onclick="showPage(4)">اكتشف باقي المفاجآت 🎁</button>
+
+  </div>
+
+  <button onclick="showPage(2)">رجوع</button>
+
+</section>
+
+<section class="page" id="page4">
+
+  <h1>Little surprises for you 💜</h1>
+
+  <div class="card">
+
+    <h2>📮 صندوق ذكريات 2026</h2>
+
+    <p>
+      قبل ما السنة دي تمشي، حبيت أفكرك إن فيها
+      ضحك وهزار ومواقف عشوائية كتير،
+      وإن معرفتنا كانت من الحاجات اللطيفة فيها.
+    </p>
+
+    <p class="small-note">
+      بعض الذكريات الصغيرة بتفضل حلوة حتى بعد ما السنة تخلص ✨
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>🎁 فيه هدية مستخبية!</h2>
+
+    <p>تفتكر إيه اللي جواها؟</p>
+
+    <button onclick="toggleReveal('giftContent')">
+      افتح الهدية 🎀
+    </button>
+
+    <div class="reveal-content" id="giftContent">
+      مفاجأة صغيرة بتقولك إنك تستاهل سنة كلها حاجات حلوة،
+      وضحك كتير، ونجاحات أكتر! 💜✨
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>📜 رسالة للمستقبل</h2>
+
+    <p>افتحني في آخر 2027...</p>
+
+    <button onclick="toggleReveal('futureContent')">
+      افتح الرسالة 🌙
+    </button>
+
+    <div class="reveal-content" id="futureContent">
+      <p>
+        يا علي، لو بتقرأ الرسالة دي في آخر 2027،
+        أتمنى تكون السنة دي كانت أحسن مما تخيلت،
+        وإنك تكون حققت حاجات كتير كنت بتتمناها.
+
+        <br><br>
+
+        مهما كانت السنة عدّت إزاي،
+        افتكر إن دايمًا فيه حاجات جديدة تستاهل تستناها.
+
+        <br><br>
+
+        أتمنى تكون بخير ومبسوط!💜
+      </p>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Wishes for 2027 ✨</h2>
+
+    <p>
+      أتمنى لك سنة مليانة نجاح وضحك وراحة بال،
+      وحاجات حلوة تحصل من غير ما تتوقعها،
+      وأيام تفتكرها وتبتسم كل ما تيجي في بالك.
+
+      <br><br>
+
+      سنة سعيدة عليك يا علي! 💜
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>افتح لما تحب تبتسم ☁️</h2>
+
+    <p id="smileMessage">
+      مستنيين نطلعلك رسالة صغيرة...
+    </p>
+
+    <button onclick="randomSmile()">اضغط هنا 💌</button>
+
+  </div>
+
+  <div class="navigation">
+    <button onclick="showPage(3)">رجوع</button>
+    <button onclick="showPage(5)">آخر مفاجأة ✨</button>
+  </div>
+
+</section>
+
+
+<section class="page" id="page5">
+
+  <div style="font-size:65px">🌙✨💜</div>
+
+  <h1>That's all for now...</h1>
+
+  <div class="card">
+
+    <h2>Thank you for being part of my 2026 💌</h2>
+
+    <p>
+      كانت دي آخر مفاجأة في الموقع،
+      بس لسه فيه سنة جديدة كاملة مستنياك
+      بحاجات وذكريات أحلى.
+      <br><br>
+      كل سنة وأنت طيب يا علي،
+      وسنة 2027 تكون جميلة عليك! ❤️
+    </p>
+
+  </div>
+
+  <p class="signature">
+    Made with a little bit of friendship, for Ali 💜
+  </p>
+
+  <button onclick="restartSite()">
+    ارجع للبداية من الأول
+  </button>
+
+  <button onclick="showPage(4)">
+    رجوع للصفحة اللي قبلها
+  </button>
+
+</section>
+
+<footer>
+  One last thing before 2027...
+</footer>
+
+</main>
+
+
+<script>
+
+const starsBg = document.getElementById("starsBg");
+
+for (let i = 0; i < 55; i++) {
+
+  const star = document.createElement("span");
+
+  star.className = "bg-star";
+  star.textContent = "✦";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (Math.random() * 12 + 7) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+
+  starsBg.appendChild(star);
+
+}
+
+
+function showPage(number) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+const starMessages = [
+
+  "متنساش إنك شخص تستاهل كل الحاجات الحلوة ⭐",
+
+  "أتمنى تضحك كتير السنة دي، من قلبك بجد 💜",
+
+  "خليك دايمًا مؤمن إن اللي جاي أحلى ✨",
+
+  "شكرًا على كل المواقف العشوائية والضحك 😂",
+
+  "أتمنى تحقق حاجة من الحاجات اللي بتحلم بيها 🌙",
+
+  "وجودك كان من الحاجات اللطيفة في السنة دي 💌"
+
+];
+
+let openedStars = 0;
+
+function reveal(element, index) {
+
+  if (element.classList.contains("opened")) return;
+
+  element.classList.add("opened");
+  element.textContent = "★";
+
+  openedStars++;
+
+  document.getElementById("starMessage").textContent =
+    starMessages[index];
+
+  if (openedStars === starMessages.length) {
+
+    document.getElementById("starMessage").textContent =
+      "فتحت كل النجوم! عندك مفاجأة أخيرة 💜";
+
+    document.getElementById("finalSurprise").style.display =
+      "block";
+
+  }
+
+}
+
+
+function toggleReveal(id) {
+
+  const element = document.getElementById(id);
+
+  if (element.style.display === "block") {
+    element.style.display = "none";
+  } else {
+    element.style.display = "block";
+  }
+
+}
+
+
+const smileMessages = [
+
+  "ابتسم كده، السنة الجديدة مستنياك بحاجات حلوة! ☀️",
+
+  "يارب تلاقي نفسك ف المكان اللي انت بتتمني توصله",
+
+  "أتمنى يومك يكون ألطف من ألطف توقعاتك 💜",
+
+  "خد بالك من نفسك، وافتكر إنك تستاهل الخير ✨",
+
+  "لو اليوم مش أحسن حاجة، بكرة فرصة جديدة 🌙",
+
+  "اتمني متعديش السنه ديي غير وانت محقق حاجه من الي نفسك فيها"
+
+];
+
+function randomSmile() {
+
+  const random = Math.floor(
+    Math.random() * smileMessages.length
+  );
+
+  document.getElementById("smileMessage").textContent =
+    smileMessages[random];
+
+}
+
+function restartSite() {
+
+  openedStars = 0;
+
+  document.querySelectorAll(".hidden-star").forEach((star, index) => {
+
+    star.classList.remove("opened");
+
+    star.textContent = index % 2 === 0 ? "✦" : "✧";
+
+  });
+
+  document.getElementById("starMessage").textContent =
+    "اختار نجمة عشان تكتشف رسالتها 💜";
+
+  document.getElementById("finalSurprise").style.display =
+    "none";
+
+  document.getElementById("giftContent").style.display =
+    "none";
+
+  document.getElementById("futureContent").style.display =
+    "none";
+
+  document.getElementById("smileMessage").textContent =
+    "مستنيين نطلعلك رسالة صغيرة...";
+
+  showPage(1);
+
+}
+
+
+function updateCountdown() {
+
+  const newYear = new Date(
+    "2027-01-01T00:00:00+02:00"
+  ).getTime();
+
+  const now = Date.now();
+  const distance = newYear - now;
+
+  if (distance <= 0) {
+
+    document.getElementById("days").textContent = "🎉";
+    document.getElementById("hours").textContent = "2027";
+    document.getElementById("minutes").textContent = "✨";
+    document.getElementById("seconds").textContent = "💜";
+
+    return;
+
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  document.getElementById("hours").textContent =
+    Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance / (1000 * 60)) % 60);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance / 1000) % 60);
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
